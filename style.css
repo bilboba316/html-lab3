@@ -1,0 +1,177 @@
+* { box-sizing: border-box; }
+
+html { background: #050505; }
+
+body {
+  margin: 0;
+  min-width: 1366px;
+  min-height: 768px;
+  font-family: Verdana, "DejaVu Sans", Geneva, sans-serif;
+  color: #fff;
+  background: #050505 url("img/bg.jpg") center top / cover no-repeat;
+}
+
+a { text-decoration: none; color: inherit; }
+
+
+.wrapper {
+  position: relative;
+  left: 3px;
+  width: 1062px;
+  margin: 0 auto;
+}
+
+.wrapper::after { content: ""; display: table; clear: both; }
+
+.header {
+  height: 139px;
+}
+
+.logo {
+  float: left;
+  margin-top: 44px;
+  color: #fff;
+  transition: color .25s;
+}
+
+.logo__icon {
+  float: left;
+  width: 49px;
+  height: 45px;
+  margin: 3px 12px 0 0;
+  background: url("img/logo-white.png") 1px 0 no-repeat;
+}
+
+.logo__text { float: left; }
+
+.logo__name {
+  display: block;
+  font-size: 27px;
+  line-height: 28px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.logo__sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.logo:hover { color: #f26522; }
+.logo:hover .logo__icon { background-image: url("img/logo-orange.png"); }
+
+.contacts {
+  float: right;
+  margin-top: 52px;
+  font-size: 17px;
+  line-height: 22px;
+  text-align: right;
+}
+
+.card {
+  float: left;
+  width: 310px;
+  height: 298px;
+  margin-right: 66px;
+  text-align: center;
+}
+
+.card:nth-child(3n) { margin-right: 0; }
+
+/* градієнтна рамка */
+.card__photo {
+  display: block;
+  position: relative;
+  width: 310px;
+  height: 204px;
+  padding: 2px;
+  background: linear-gradient(135deg, #ffffff 0%, #e9e9e9 45%, #8d8d8d 100%);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, .65);
+}
+
+.card__photo img {
+  display: block;
+  width: 306px;
+  height: 200px;
+}
+
+/* помаранчевий блок знизу */
+.card__price {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: 0;
+  height: 63px;
+  padding: 16px 18px 0 22px;
+  background: #f26522;
+  text-align: left;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform .3s ease, visibility 0s linear .3s;
+}
+
+.card__photo { overflow: hidden; }
+
+.card:hover .card__price {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform .3s ease, visibility 0s;
+}
+
+.card__from {
+  display: block;
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.card__sum {
+  display: block;
+  margin-top: 2px;
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.card__details {
+  position: absolute;
+  right: 36px;
+  bottom: 14px;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* стрілка псевдоелемент */
+.card__details::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: -17px;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid rgba(255, 255, 255, .85);
+  border-right: 2px solid rgba(255, 255, 255, .85);
+  transform: rotate(45deg);
+}
+
+.card__title {
+  display: block;
+  margin-top: 17px;
+  font-size: 17px;
+  line-height: 20px;
+  transition: color .25s;
+}
+
+.card:hover .card__title { color: #f26522; }
+
+.footer {
+  clear: both;
+  margin-top: -2px;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 12px;
+  line-height: 14px;
+  text-align: center;
+}
